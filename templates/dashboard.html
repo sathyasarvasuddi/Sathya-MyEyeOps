@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MyEyeOps Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+        .OPEN {
+            color: red;
+            font-weight: bold;
+        }
+        .RESOLVED {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>👁️ MyEyeOps – Incident Dashboard</h1>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Status</th>
+        <th>CPU</th>
+        <th>Memory</th>
+        <th>Created At</th>
+        <th>Resolved At</th>
+    </tr>
+
+    {% for incident in incidents %}
+    <tr>
+        <td>{{ incident.id }}</td>
+        <td>{{ incident.severity }}</td>
+        <td class="{{ incident.status }}">{{ incident.status }}</td>
+        <td>{{ incident.cpu }}</td>
+        <td>{{ incident.memory }}</td>
+        <td>{{ incident.created_at }}</td>
+        <td>{{ incident.resolved_at or "-" }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
