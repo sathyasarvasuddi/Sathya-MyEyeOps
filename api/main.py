@@ -3,11 +3,22 @@ import sqlite3
 from fastapi import FastAPI, Request
 from fastapi.templating import Jinja2Templates
 from fastapi.responses import HTMLResponse
+from prometheus_client import Gauge, Counter, generate_latest
+from fastapi.responses import Response
 
 
 DB_NAME = "myeyeops.db"
 
 app = FastAPI(title="MyEyeOps API")
+# === Prometheus Metrics ===
+cpu_usage_gauge = Gauge("myeyeops_cpu_usage_percent", "CPU Usage Percentage")
+memory_usage_gauge = Gauge("myeyeops_memory_usage_percent", "Memory Usage Percentage")
+api_latency_gauge = Gauge("myeyeops_api_latency_seconds", "API Response Latency")
+api_status_counter = Counter(
+    "myeyeops_api_status_total",
+    "API Status Codes",
+    ["status"]
+)
 templates = Jinja2Templates(directory="templates")
 
 
@@ -80,4 +91,7 @@ def dashboard(request: Request):
         "dashboard.html",
         {"request": request, "incidents": incidents}
     )
+@app.get("/metrics")
+def metrics():
+    return Response(generate_latest(), media_type="text/plain")
 

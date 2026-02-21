@@ -3,6 +3,7 @@ import time
 import logging
 import uuid
 from datetime import datetime
+from api.main import cpu_usage_gauge, memory_usage_gauge
 
 # -----------------------------
 # Thresholds
@@ -92,6 +93,10 @@ def monitor_system(interval=5):
         while True:
             cpu = psutil.cpu_percent(interval=1)
             memory = psutil.virtual_memory().percent
+
+    # ✅ ADD THESE TWO LINES HERE
+            cpu_usage_gauge.set(cpu)
+            memory_usage_gauge.set(memory)
 
             severity, message = evaluate_system_health(cpu, memory)
             manage_incident(severity, message, cpu, memory)
